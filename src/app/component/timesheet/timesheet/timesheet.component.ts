@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { TimesheetService } from 'src/app/services/timesheet.service';
 import { FillTimesheetComponent } from '../fill-timesheet/fill-timesheet.component';
 
 @Component({
+  standalone: false,
   selector: 'app-timesheet',
   templateUrl: './timesheet.component.html',
   styleUrls: ['./timesheet.component.css'],
@@ -11,7 +12,8 @@ import { FillTimesheetComponent } from '../fill-timesheet/fill-timesheet.compone
 export class TimesheetComponent implements OnInit {
   constructor(
     private timesheetService: TimesheetService,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    private changeDetector: ChangeDetectorRef
   ) {}
   user: any;
 
@@ -30,6 +32,7 @@ export class TimesheetComponent implements OnInit {
     };
     this.timesheetService.fetchActiveContract(contract).subscribe((data) => {
       this.contractList = data;
+      this.changeDetector.markForCheck();
     });
   }
 

@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { EmployeeService } from 'src/app/services/employee.service';
 
 @Component({
+  standalone: false,
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
@@ -11,7 +12,10 @@ export class HomeComponent implements OnInit {
   retrievedImage: any;
   imageLoading = false;
 
-  constructor(private employeeService: EmployeeService) {}
+  constructor(
+    private employeeService: EmployeeService,
+    private changeDetector: ChangeDetectorRef
+  ) {}
 
   userDet: any;
   userName: any;
@@ -40,11 +44,13 @@ export class HomeComponent implements OnInit {
         } else {
           this.retrievedImage = null;
         }
+        this.changeDetector.markForCheck();
       },
       error: (error) => {
         console.error('Error loading image', error);
         this.imageLoading = false;
         this.retrievedImage = null;
+        this.changeDetector.markForCheck();
       },
     });
   }

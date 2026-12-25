@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { DatePipe } from '@angular/common';
 
 @Pipe({
+  standalone: false,
   name: 'customDate'
 })
 export class FormattedDatePipe extends

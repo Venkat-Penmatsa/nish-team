@@ -8,7 +8,7 @@ import {
 import { Inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HostNameServiceService } from './host-name-service.service';
-import * as moment from 'moment';
+import moment from 'moment';
 
 @Injectable({
   providedIn: 'root',

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { LeavesService } from 'src/app/services/leaves.service';
@@ -6,13 +6,15 @@ import { ApplyLeavesComponent } from '../apply-leaves/apply-leaves.component';
 import { LeavesHistoryComponent } from '../leaves-history/leaves-history.component';
 
 @Component({
+  standalone: false,
   selector: 'app-leaves-overview',
   templateUrl: './leaves-overview.component.html',
   styleUrls: ['./leaves-overview.component.css']
 })
 export class LeavesOverviewComponent implements OnInit {
 
-  constructor(private leavesService: LeavesService, public dialog: MatDialog, private fb: FormBuilder) { }
+  constructor(private leavesService: LeavesService, public dialog: MatDialog, private fb: FormBuilder,
+    private changeDetector: ChangeDetectorRef) { }
 
   leaves: any;
   isDataLoaded: boolean = false;
@@ -29,6 +31,7 @@ export class LeavesOverviewComponent implements OnInit {
         this.leaves = data;
         this.isDataLoaded = true;
         console.log(" this.leaves ........." + this.leaves);
+        this.changeDetector.markForCheck();
       });
   }
 

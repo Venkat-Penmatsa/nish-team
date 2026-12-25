@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
@@ -10,6 +10,7 @@ import { PolicyComponent } from '../policy/policy.component';
 import { EmployeeService } from 'src/app/services/employee.service';
 
 @Component({
+  standalone: false,
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css'],
@@ -30,6 +31,7 @@ export class HeaderComponent implements OnInit {
     public dialog: MatDialog,
     public authService: AuthService,
     private notificationService: NotificationService,
+    private changeDetector: ChangeDetectorRef
   ) {}
 
   userDet: any;
@@ -59,6 +61,7 @@ export class HeaderComponent implements OnInit {
     this.shared.currentData.subscribe((dataSub: any) => {
       if (dataSub) {
         this.updateUserName(dataSub);
+        this.changeDetector.markForCheck();
       }
     });
 
@@ -102,6 +105,7 @@ export class HeaderComponent implements OnInit {
     this.notificationService.getNotification().subscribe((res: any) => {
       this.notification = res;
       this.notificationCount = this.notification?.length;
+      this.changeDetector.markForCheck();
     });
   }
 }

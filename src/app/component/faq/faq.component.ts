@@ -24,6 +24,7 @@ interface FaqSection {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-faq',
   templateUrl: './faq.component.html',
   styleUrls: ['./faq.component.css'],

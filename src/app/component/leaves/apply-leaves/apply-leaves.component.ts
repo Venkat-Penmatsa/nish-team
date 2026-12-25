@@ -7,7 +7,7 @@ import {
   MAT_DATE_LOCALE,
 } from '@angular/material/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import * as moment from 'moment';
+import moment from 'moment';
 import { Moment } from 'moment';
 import { MY_DATE_FORMATS } from 'src/app/common/dateformat';
 import { LeavesService } from 'src/app/services/leaves.service';
@@ -25,6 +25,7 @@ export const MY_FORMATS = {
 };
 
 @Component({
+  standalone: false,
   selector: 'app-apply-leaves',
   templateUrl: './apply-leaves.component.html',
   styleUrls: ['./apply-leaves.component.css'],

@@ -6,6 +6,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { MobilityService } from 'src/app/services/mobility.service';
 
 @Component({
+  standalone: false,
   selector: 'app-mobilityhistory',
   templateUrl: './mobilityhistory.component.html',
   styleUrls: ['./mobilityhistory.component.css'],

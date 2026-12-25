@@ -18,8 +18,10 @@ export class AuthInterceptor implements HttpInterceptor {
     req: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    if (req.headers.get('NO-Auth') === 'true') {
-      return next.handle(req.clone());
+    if (req.headers.get('No-Auth')?.toLowerCase() === 'true') {
+      return next.handle(
+        req.clone({ headers: req.headers.delete('No-Auth') })
+      );
     }
     const token: any = this.authService.getToken();
     if (token !== 'undefined' && token !== null) {
@@ -29,7 +31,7 @@ export class AuthInterceptor implements HttpInterceptor {
       catchError((err: HttpErrorResponse) => {
         console.log(err.status);
         if (err.status === 401) {
-          this.router.navigate(['/login']);
+          this.authService.logout();
           return throwError(() => err);
         } else if (err.status === 403) {
           this.router.navigate(['/forbidden']);

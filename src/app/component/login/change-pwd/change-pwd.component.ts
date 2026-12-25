@@ -6,6 +6,7 @@ import { UserService } from 'src/app/services/user.service';
 
 
 @Component({
+  standalone: false,
   selector: 'app-change-pwd',
   templateUrl: './change-pwd.component.html',
   styleUrls: ['./change-pwd.component.css']

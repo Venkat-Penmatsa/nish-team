@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TimesheetService } from 'src/app/services/timesheet.service';
-import * as moment from 'moment';
+import moment from 'moment';
 import {
   MomentDateAdapter,
   MAT_MOMENT_DATE_ADAPTER_OPTIONS,
@@ -31,6 +31,7 @@ export const MY_FORMATS = {
 };
 
 @Component({
+  standalone: false,
   selector: 'app-fill-timesheet',
   templateUrl: './fill-timesheet.component.html',
   styleUrls: ['./fill-timesheet.component.css'],

@@ -313,14 +313,14 @@
                 >
                   <div class="row">
                     <mat-label>Skills</mat-label>
-                    <mat-chip-list aria-label="Skills" multiple>
-                      <mat-chip
+                    <mat-chip-listbox aria-label="Skills" multiple>
+                      <mat-chip-option
                         color="primary"
                         *ngFor="let chip of skillset"
                         selected
-                        >{{ chip }}</mat-chip
+                        >{{ chip }}</mat-chip-option
                       >
-                    </mat-chip-list>
+                    </mat-chip-listbox>
                   </div>
                 </div>
                 <div

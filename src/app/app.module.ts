@@ -34,7 +34,7 @@ import { UploadrSelectDirective } from './component/timesheet/fill-timesheet/upl
 import { NotificationService } from './services/notification.service';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { CarPolicyComponent } from './component/mobility/car-policy/car-policy.component';
-import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { PdfViewerComponent } from 'ng2-pdf-viewer';
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { PolicyComponent } from './component/home/policy/policy.component';
 import { FaqComponent } from './component/faq/faq.component';
@@ -75,7 +75,7 @@ import { FaqComponent } from './component/faq/faq.component';
     HttpClientModule,
     RouterModule,
     FileUploadModule,
-    PdfViewerModule,
+    PdfViewerComponent,
     NgxExtendedPdfViewerModule,
     // JwtModule.forRoot({}),
   ],

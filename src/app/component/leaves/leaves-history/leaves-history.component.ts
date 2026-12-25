@@ -5,6 +5,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { LeavesService } from 'src/app/services/leaves.service';
 
 @Component({
+  standalone: false,
   selector: 'app-leaves-history',
   templateUrl: './leaves-history.component.html',
   styleUrls: ['./leaves-history.component.css'],

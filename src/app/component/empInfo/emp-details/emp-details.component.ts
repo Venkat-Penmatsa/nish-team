@@ -4,6 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
+  standalone: false,
   selector: 'app-emp-details',
   templateUrl: './emp-details.component.html',
   styleUrls: ['./emp-details.component.css']

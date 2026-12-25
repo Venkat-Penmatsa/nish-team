@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { MobilityhistoryComponent } from '../mobilityhistory/mobilityhistory.component';
 import { MobilityService } from 'src/app/services/mobility.service';
@@ -7,6 +7,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import { CarPolicyComponent } from '../car-policy/car-policy.component';
 
 @Component({
+  standalone: false,
   selector: 'app-mobilitydetails',
   templateUrl: './mobilitydetails.component.html',
   styleUrls: ['./mobilitydetails.component.css'],
@@ -16,7 +17,8 @@ export class MobilitydetailsComponent implements OnInit {
     private mobilityService: MobilityService,
     public dialog: MatDialog,
     private fb: FormBuilder,
-    private readonly authService: AuthService
+    private readonly authService: AuthService,
+    private changeDetector: ChangeDetectorRef
   ) {}
   mobDetails: any;
   isDataLoaded: boolean = false;
@@ -49,6 +51,7 @@ export class MobilitydetailsComponent implements OnInit {
       }
 
       this.isDataLoaded = true;
+      this.changeDetector.markForCheck();
     });
   }
 
