@@ -35,6 +35,8 @@ export class AuthInterceptor implements HttpInterceptor {
           return throwError(() => err);
         } else if (err.status === 403) {
           this.router.navigate(['/forbidden']);
+        } else if (err.status === 404) {
+          return throwError(() => err);
         }
         return throwError(() => 'Some thing is wrong');
       })

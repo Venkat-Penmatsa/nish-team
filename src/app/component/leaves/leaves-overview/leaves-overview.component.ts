@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { LeavesService } from 'src/app/services/leaves.service';
@@ -18,6 +19,7 @@ export class LeavesOverviewComponent implements OnInit {
 
   leaves: any;
   isDataLoaded: boolean = false;
+  errorMessage = '';
 
   ngOnInit(): void {
 
@@ -25,13 +27,23 @@ export class LeavesOverviewComponent implements OnInit {
   }
 
   private fetchLeaves() {
+    this.isDataLoaded = false;
+    this.errorMessage = '';
     let user: any = JSON.parse(localStorage.getItem("user") || '{}');
     this.leavesService.fetchEmpLeaves(user.empId)
-      .subscribe(data => {
-        this.leaves = data;
-        this.isDataLoaded = true;
-        console.log(" this.leaves ........." + this.leaves);
-        this.changeDetector.markForCheck();
+      .subscribe({
+        next: data => {
+          this.leaves = data;
+          this.isDataLoaded = true;
+          console.log(" this.leaves ........." + this.leaves);
+          this.changeDetector.markForCheck();
+        },
+        error: (error: HttpErrorResponse) => {
+          this.errorMessage = error.status === 404
+            ? 'Leave balance for the current year has not been set up. Please contact your administrator.'
+            : 'Unable to load leave balance. Please try again later.';
+          this.changeDetector.markForCheck();
+        }
       });
   }
 
