@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { TimesheetService } from 'src/app/services/timesheet.service';
 import moment from 'moment';
 import {
@@ -75,6 +76,7 @@ export class FillTimesheetComponent implements OnInit {
     private timesheetService: TimesheetService,
     private http: HttpClient,
     private spinner: NgxSpinnerService,
+    private snackBar: MatSnackBar,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.user = data;
@@ -193,6 +195,15 @@ export class FillTimesheetComponent implements OnInit {
       .updateTimeSheet(this.timeSheetDetails)
       .subscribe((data) => {
         console.log(' timesheet updated ');
+        this.snackBar.open(
+          'Timesheet has been submitted for selected week(s) successfully.',
+          'Close',
+          {
+            duration: 5000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+          }
+        );
       });
   }
 
