@@ -235,6 +235,14 @@ export class FaqComponent implements OnInit, AfterViewInit, OnDestroy {
     this.searchInput?.nativeElement.focus();
   }
 
+  scrollToSection(event: Event, sectionId: string): void {
+    event.preventDefault();
+    const section = Array.from(
+      this.elementRef.nativeElement.querySelectorAll<HTMLElement>('section.sec'),
+    ).find((item) => item.id === sectionId);
+    section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   private setupSectionObserver(): void {
     const links = Array.from(
       this.elementRef.nativeElement.querySelectorAll('.navlink'),
