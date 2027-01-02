@@ -38,7 +38,7 @@ export class LeavesService {
 
   applyLeaves(assetJson: any): Observable<any> {
     const headers = { 'Content-type': 'application/json' };
-    return this.http.post<any>(`${this.baseUrl}/leaves/applyEmpLeave/`, assetJson, { headers })
+    return this.http.post<any>(`${this.baseUrl}/leaves/applyEmpLeave`, assetJson, { headers })
   }
 
 }
