@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Inject, OnInit } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Inject,
+  OnInit,
+} from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TimesheetService } from 'src/app/services/timesheet.service';
@@ -16,6 +22,7 @@ import { FileUploader } from 'ng2-file-upload';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { saveAs as importedSaveAs } from 'file-saver';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { forkJoin } from 'rxjs';
 
 const URL = '';
 
@@ -53,13 +60,13 @@ export class FillTimesheetComponent implements OnInit {
   timesheetDataSource: Timesheet[] = [];
   timesheetHeader: any[] = [];
   timeSheetDetails: any;
-  selectedDate = new Date();
+  selectedDate = moment();
   empId: any;
   timeSheetFlag: boolean = false;
   errorMessage: any;
   visible: boolean = false;
   selectedFiles?: FileList;
-  documentList: any;
+  documentList: any[] = [];
   accepted: boolean;
 
   public uploader: FileUploader = new FileUploader({
@@ -77,6 +84,7 @@ export class FillTimesheetComponent implements OnInit {
     private http: HttpClient,
     private spinner: NgxSpinnerService,
     private snackBar: MatSnackBar,
+    private changeDetector: ChangeDetectorRef,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.user = data;
@@ -84,7 +92,7 @@ export class FillTimesheetComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.fetchTimesheet();
+    this.dialogRef.afterOpened().subscribe(() => this.fetchTimesheet());
   }
 
   //onclick toggling both
@@ -146,31 +154,38 @@ export class FillTimesheetComponent implements OnInit {
   }
 
   save() {
-    if (this.uploader.queue.length > 0) {
-      this.spinner.show();
-      const user: any = JSON.parse(localStorage.getItem('user') || '{}');
-
-      for (let j = 0; j < this.uploader.queue.length; j++) {
-        let data = new FormData();
-        let fileItem = this.uploader.queue[j]._file;
-        console.log(fileItem.name);
-        data.append('file', fileItem);
-        data.append('fileName', fileItem.name);
-        data.append('empId', user.empId);
-        data.append(
-          'selectedTimeSheetDate',
-          moment(this.selectedDate).format('DD-MM-YYYY')
-        );
-
-        this.timesheetService.uploadMultiple(data).subscribe((data) => {
-          this.documentList = data?.body.uploadedFilesList;
-          this.uploader.queue = [];
-          this.visible = false;
-          this.accepted = false;
-          this.spinner.hide();
-        });
-      }
+    if (this.uploader.queue.length === 0) {
+      return;
     }
+
+    this.spinner.show();
+    const user: any = JSON.parse(localStorage.getItem('user') || '{}');
+    const uploads = this.uploader.queue.map((item) => {
+      const formData = new FormData();
+      formData.append('file', item._file);
+      formData.append('fileName', item._file.name);
+      formData.append('empId', user.empId);
+      formData.append(
+        'selectedTimeSheetDate',
+        moment(this.selectedDate).format('DD-MM-YYYY')
+      );
+
+      return this.timesheetService.uploadMultiple(formData);
+    });
+
+    forkJoin(uploads).subscribe({
+      next: () => {
+        this.uploader.queue = [];
+        this.visible = false;
+        this.accepted = false;
+        this.fetchTimesheet();
+        this.spinner.hide();
+      },
+      error: (error) => {
+        this.spinner.hide();
+        console.error('Error uploading timesheet files', error);
+      },
+    });
   }
 
   /*chosenYearHandler(normalizedYear: any) {
@@ -251,14 +266,23 @@ export class FillTimesheetComponent implements OnInit {
           this.empId,
           moment(this.selectedDate).format('DD-MM-YYYY')
         )
-        .subscribe((data) => {
-          this.timeSheetFlag = data.timeSheetFlag;
-          this.timeSheetDetails = data;
-          this.header = data.timeSheetHeader;
-          this.timesheetHeader = data.timeSheetHeader;
-          this.rows = data.timeSheetRow;
-          this.documentList = data.uploadedFilesList;
+        .subscribe({
+          next: (data) => {
+            this.timeSheetFlag = data.timeSheetFlag;
+            this.timeSheetDetails = data;
+            this.header = data.timeSheetHeader || [];
+            this.timesheetHeader = data.timeSheetHeader || [];
+            this.rows = data.timeSheetRow || [];
+            this.documentList = data.uploadedFilesList || [];
+            this.changeDetector.detectChanges();
+          },
+          error: (error) => {
+            console.error('Failed to load timesheet', error);
+            this.errorMessage = 'Unable to load timesheet for this month.';
+          },
         });
+    } else {
+      this.errorMessage = 'Unable to load timesheet: employee ID is missing.';
     }
   }
 }

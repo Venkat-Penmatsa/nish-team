@@ -1,9 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import {
   HttpClient,
-  HttpEvent,
   HttpHeaders,
-  HttpRequest,
+  HttpResponse,
 } from '@angular/common/http';
 import { Inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -51,14 +50,12 @@ export class TimesheetService {
     );
   }
 
-  uploadMultiple(formData: any): Observable<any> {
-    const req = new HttpRequest(
-      'POST',
+  uploadMultiple(formData: FormData): Observable<HttpResponse<any>> {
+    return this.http.post<any>(
       `${this.baseUrl}/timesheet/uploadTimeSheet`,
-      formData
+      formData,
+      { observe: 'response' }
     );
-
-    return this.http.request(req);
   }
 
   download(filename: any, empId: any, date: any): Observable<any> {
